@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+
+import '../../Component/JournalCard/JournalCard.dart';
+import '../../Models/JournalEntry.dart';
+import '../Add/AddPage.dart';
+import '../Detail/DetailPage.dart';
+import '../Settings/SettingsPage.dart';
+import 'HomePageController.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late final HomePageController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = HomePageController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openAdd() async {
+    final JournalEntry? entry = await Navigator.push<JournalEntry>(
+      context,
+      MaterialPageRoute<JournalEntry>(
+        builder: (BuildContext context) => const AddPage(),
+      ),
+    );
+    if (entry != null) {
+      _controller.insertAtTop(entry);
+    }
+  }
+
+  void _openSettings() {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const SettingsPage(),
+      ),
+    );
+  }
+
+  void _openDetail(JournalEntry entry) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => DetailPage(
+          entry: entry,
+          onUpdated: _controller.replace,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          tooltip: 'Settings',
+          onPressed: _openSettings,
+          icon: const Icon(Icons.settings),
+        ),
+        title: Text(_controller.pageName),
+        actions: <Widget>[
+          IconButton(
+            tooltip: 'Add',
+            onPressed: _openAdd,
+            icon: const Icon(Icons.add),
+          ),
+        ],
+      ),
+      body: AnimatedBuilder(
+        animation: _controller,
+        builder: (BuildContext context, Widget? _) {
+          return ListView.builder(
+            padding: const EdgeInsets.only(top: 8, bottom: 24),
+            itemCount: _controller.entries.length,
+            itemBuilder: (BuildContext context, int index) {
+              final JournalEntry entry = _controller.entries[index];
+              return Dismissible(
+                key: ObjectKey(entry),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  color: Colors.red,
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: const Icon(Icons.delete, color: Colors.white),
+                ),
+                onDismissed: (DismissDirection direction) {
+                  _controller.remove(entry);
+                },
+                child: JournalCard(
+                  entry: entry,
+                  onTap: () => _openDetail(entry),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
