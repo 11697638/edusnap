@@ -7,13 +7,16 @@ class AddPageController extends ChangeNotifier {
 
   final JournalEntry? existing;
 
-  String get pageName => existing == null ? 'Add' : 'Edit';
-
-  JournalEntry createEntry({required String title, required String note}) {
+  JournalEntry createEntry({
+    required String title,
+    required String note,
+    String? photoPath,
+  }) {
     return JournalEntry(
       title: title,
       note: note,
       createdAt: existing?.createdAt ?? DateTime.now(),
+      photoPath: photoPath ?? existing?.photoPath,
     );
   }
 }

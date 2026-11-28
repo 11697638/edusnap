@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "appTitle": "EduSnap",
+  "listPage": "List",
+  "addPage": "Add",
+  "editPage": "Edit",
+  "detailPage": "Detail",
+  "settingsPage": "Settings",
+  "titleLabel": "Title",
+  "noteLabel": "Note",
+  "save": "Save",
+  "back": "Back",
+  "edit": "Edit",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "titleMissing": "Title is missing",
+  "addPhoto": "Add photo",
+  "changePhoto": "Change photo",
+  "gallery": "Gallery",
+  "camera": "Camera",
+  "permissionCameraDenied": "Camera permission is denied. Please enable it in Settings.",
+  "permissionPhotoDenied": "Photo library permission is denied. Please enable it in Settings.",
+  "openSettings": "Open Settings",
+  "language": "Language",
+  "english": "English",
+  "chinese": "中文",
+  "createdOn": "Created on {date}",
+  "@createdOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

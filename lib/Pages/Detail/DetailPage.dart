@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:edusnap/l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 import '../../Models/JournalEntry.dart';
 import '../../Utils/app_theme.dart';
+import '../../Utils/image_from_path.dart';
 import '../Add/AddPage.dart';
 import 'DetailPageController.dart';
 
@@ -49,25 +52,28 @@ class _DetailPageState extends State<DetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     return AnimatedBuilder(
       animation: _controller,
       builder: (BuildContext context, Widget? _) {
         final JournalEntry entry = _controller.entry;
         return Scaffold(
           appBar: AppBar(
-            title: Text(_controller.pageName),
+            title: Text(l10n.detailPage),
             actions: <Widget>[
               TextButton(
                 onPressed: _openEdit,
-                child: const Text('Edit'),
+                child: Text(l10n.edit),
               ),
             ],
           ),
-          body: Padding(
+          body: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                _EntryPhoto(path: entry.photoPath),
+                const SizedBox(height: 16),
                 Text(
                   entry.title,
                   style: const TextStyle(
@@ -75,6 +81,13 @@ class _DetailPageState extends State<DetailPage> {
                     fontWeight: FontWeight.w700,
                     color: AppTheme.ink,
                   ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.createdOn(
+                    DateFormat('yyyy-MM-dd').format(entry.createdAt),
+                  ),
+                  style: const TextStyle(fontSize: 13, color: AppTheme.muted),
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -84,17 +97,45 @@ class _DetailPageState extends State<DetailPage> {
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: _openEdit,
-                  child: const Text('Edit'),
+                  child: Text(l10n.edit),
                 ),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Back'),
+                  child: Text(l10n.back),
                 ),
               ],
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _EntryPhoto extends StatelessWidget {
+  const _EntryPhoto({required this.path});
+
+  final String? path;
+
+  @override
+  Widget build(BuildContext context) {
+    if (path == null || path!.isEmpty) {
+      return Container(
+        height: 200,
+        decoration: BoxDecoration(
+          color: Colors.grey.shade200,
+          borderRadius: BorderRadius.circular(AppTheme.radius),
+        ),
+        child: const Icon(Icons.image_outlined, size: 64, color: Colors.grey),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppTheme.radius),
+      child: imageFromPath(
+        path!,
+        height: 200,
+        width: double.infinity,
+      ),
     );
   }
 }

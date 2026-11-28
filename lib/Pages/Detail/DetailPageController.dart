@@ -8,7 +8,6 @@ class DetailPageController extends ChangeNotifier {
   JournalEntry _entry;
 
   JournalEntry get entry => _entry;
-  String get pageName => 'Detail';
 
   void apply(JournalEntry updated) {
     _entry = updated;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:edusnap/l10n/app_localizations.dart';
 
 import '../../Component/JournalCard/JournalCard.dart';
 import '../../Models/JournalEntry.dart';
@@ -21,6 +22,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _controller = HomePageController();
+    _controller.load();
   }
 
   @override
@@ -64,18 +66,19 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
-          tooltip: 'Settings',
+          tooltip: l10n.settingsPage,
           onPressed: _openSettings,
           icon: const Icon(Icons.settings),
         ),
-        title: Text(_controller.pageName),
+        title: Text(l10n.listPage),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Add',
+            tooltip: l10n.addPage,
             onPressed: _openAdd,
             icon: const Icon(Icons.add),
           ),
