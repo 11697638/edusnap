@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:edusnap/l10n/app_localizations.dart';
@@ -5,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../Models/JournalEntry.dart';
+import '../../Utils/DuoLayoutController.dart';
 import '../../Utils/app_theme.dart';
 import '../../Utils/image_from_path.dart';
 import 'AddPageController.dart';
@@ -109,12 +112,19 @@ class _AddPageState extends State<AddPage> {
 
     final XFile? picked = await ImagePicker().pickImage(
       source: source,
-      maxWidth: 1600,
-      imageQuality: 85,
+      maxWidth: 800,
+      imageQuality: 70,
     );
     if (picked == null) return;
     if (!mounted) return;
-    setState(() => _photoPath = picked.path);
+    if (kIsWeb) {
+      // Web 端 blob: 链接刷新后会失效，转成 base64 data URL 持久化。
+      final List<int> bytes = await picked.readAsBytes();
+      final String base64 = base64Encode(bytes);
+      setState(() => _photoPath = 'data:image/jpeg;base64,$base64');
+    } else {
+      setState(() => _photoPath = picked.path);
+    }
   }
 
   Future<void> _showPermissionDialog(bool camera) async {
@@ -159,7 +169,10 @@ class _AddPageState extends State<AddPage> {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final String pageTitle = widget.entry == null ? l10n.addPage : l10n.editPage;
     return Scaffold(
-      appBar: AppBar(title: Text(pageTitle)),
+      appBar: AppBar(
+        title: Text(pageTitle),
+        automaticallyImplyLeading: !DuoLayoutController.instance.sideRailActive,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

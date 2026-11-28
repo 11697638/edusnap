@@ -3,6 +3,7 @@ import 'package:edusnap/l10n/app_localizations.dart';
 
 import '../../Component/JournalCard/JournalCard.dart';
 import '../../Models/JournalEntry.dart';
+import '../../Utils/DuoLayoutController.dart';
 import '../Add/AddPage.dart';
 import '../Detail/DetailPage.dart';
 import '../Settings/SettingsPage.dart';
@@ -67,6 +68,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -87,27 +89,34 @@ class _HomePageState extends State<HomePage> {
       body: AnimatedBuilder(
         animation: _controller,
         builder: (BuildContext context, Widget? _) {
-          return ListView.builder(
-            padding: const EdgeInsets.only(top: 8, bottom: 24),
-            itemCount: _controller.entries.length,
-            itemBuilder: (BuildContext context, int index) {
-              final JournalEntry entry = _controller.entries[index];
-              return Dismissible(
-                key: ObjectKey(entry),
-                direction: DismissDirection.endToStart,
-                background: Container(
-                  color: Colors.red,
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-                onDismissed: (DismissDirection direction) {
-                  _controller.remove(entry);
+          return ListenableBuilder(
+            listenable: DuoLayoutController.instance,
+            builder: (BuildContext context, Widget? _) {
+              final bool fullScreen = DuoLayoutController.instance.fullyOpen;
+              return ListView.builder(
+                padding: const EdgeInsets.only(top: 8, bottom: 24),
+                itemCount: _controller.entries.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final JournalEntry entry = _controller.entries[index];
+                  return Dismissible(
+                    key: ObjectKey(entry),
+                    direction: DismissDirection.endToStart,
+                    background: Container(
+                      color: scheme.error,
+                      alignment: Alignment.centerRight,
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Icon(Icons.delete, color: scheme.onError),
+                    ),
+                    onDismissed: (DismissDirection direction) {
+                      _controller.remove(entry);
+                    },
+                    child: JournalCard(
+                      entry: entry,
+                      fullWidth: fullScreen,
+                      onTap: () => _openDetail(entry),
+                    ),
+                  );
                 },
-                child: JournalCard(
-                  entry: entry,
-                  onTap: () => _openDetail(entry),
-                ),
               );
             },
           );

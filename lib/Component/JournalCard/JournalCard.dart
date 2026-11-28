@@ -3,26 +3,28 @@ import 'package:edusnap/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 import '../../Models/JournalEntry.dart';
-import '../../Utils/app_theme.dart';
 import '../../Utils/image_from_path.dart';
 
 class JournalCard extends StatelessWidget {
-  const JournalCard({super.key, required this.entry, this.onTap});
+  const JournalCard({
+    super.key,
+    required this.entry,
+    this.onTap,
+    this.fullWidth = false,
+  });
 
   final JournalEntry entry;
   final VoidCallback? onTap;
 
+  /// 折叠设备完全展开（跨双屏）时为 true，卡片占满整宽。
+  final bool fullWidth;
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
     return Card(
-      elevation: 0,
-      color: AppTheme.surface,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTheme.radius),
-        side: const BorderSide(color: AppTheme.border),
-      ),
+      margin: EdgeInsets.symmetric(horizontal: fullWidth ? 0 : 16, vertical: 6),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -39,18 +41,18 @@ class JournalCard extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       entry.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: AppTheme.ink,
+                        color: scheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       entry.note,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: AppTheme.muted,
+                        color: scheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -58,9 +60,9 @@ class JournalCard extends StatelessWidget {
                       l10n.createdOn(
                         DateFormat('yyyy-MM-dd').format(entry.createdAt),
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: AppTheme.muted,
+                        color: scheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -94,11 +96,7 @@ class _Thumbnail extends StatelessWidget {
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
-      child: imageFromPath(
-        path!,
-        width: 56,
-        height: 56,
-      ),
+      child: imageFromPath(path!, width: 56, height: 56),
     );
   }
 }

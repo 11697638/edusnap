@@ -3,6 +3,7 @@ import 'package:edusnap/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 import '../../Models/JournalEntry.dart';
+import '../../Utils/DuoLayoutController.dart';
 import '../../Utils/app_theme.dart';
 import '../../Utils/image_from_path.dart';
 import '../Add/AddPage.dart';
@@ -53,6 +54,7 @@ class _DetailPageState extends State<DetailPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
     return AnimatedBuilder(
       animation: _controller,
       builder: (BuildContext context, Widget? _) {
@@ -60,9 +62,14 @@ class _DetailPageState extends State<DetailPage> {
         return Scaffold(
           appBar: AppBar(
             title: Text(l10n.detailPage),
+            automaticallyImplyLeading:
+                !DuoLayoutController.instance.sideRailActive,
             actions: <Widget>[
               TextButton(
                 onPressed: _openEdit,
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                ),
                 child: Text(l10n.edit),
               ),
             ],
@@ -76,10 +83,10 @@ class _DetailPageState extends State<DetailPage> {
                 const SizedBox(height: 16),
                 Text(
                   entry.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.ink,
+                    color: scheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -87,12 +94,12 @@ class _DetailPageState extends State<DetailPage> {
                   l10n.createdOn(
                     DateFormat('yyyy-MM-dd').format(entry.createdAt),
                   ),
-                  style: const TextStyle(fontSize: 13, color: AppTheme.muted),
+                  style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   entry.note,
-                  style: const TextStyle(fontSize: 16, color: AppTheme.muted),
+                  style: TextStyle(fontSize: 16, color: scheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
@@ -131,11 +138,7 @@ class _EntryPhoto extends StatelessWidget {
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppTheme.radius),
-      child: imageFromPath(
-        path!,
-        height: 200,
-        width: double.infinity,
-      ),
+      child: imageFromPath(path!, height: 200, width: double.infinity),
     );
   }
 }

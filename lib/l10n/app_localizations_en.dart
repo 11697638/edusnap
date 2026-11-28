@@ -84,6 +84,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chinese => '中文';
 
   @override
+  String get version => 'Version';
+
+  @override
+  String get buildNumber => 'Build number';
+
+  @override
   String createdOn(String date) {
     return 'Created on $date';
   }

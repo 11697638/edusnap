@@ -24,6 +24,8 @@
   "language": "Language",
   "english": "English",
   "chinese": "中文",
+  "version": "Version",
+  "buildNumber": "Build number",
   "createdOn": "Created on {date}",
   "@createdOn": {
     "placeholders": {

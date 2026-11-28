@@ -243,6 +243,18 @@ abstract class AppLocalizations {
   /// **'中文'**
   String get chinese;
 
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get version;
+
+  /// No description provided for @buildNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Build number'**
+  String get buildNumber;
+
   /// No description provided for @createdOn.
   ///
   /// In en, this message translates to:

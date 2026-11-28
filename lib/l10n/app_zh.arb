@@ -24,5 +24,7 @@
   "language": "语言",
   "english": "English",
   "chinese": "中文",
+  "version": "版本",
+  "buildNumber": "构建号",
   "createdOn": "{date} 创建"
 }

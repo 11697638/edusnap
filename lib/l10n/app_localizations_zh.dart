@@ -82,6 +82,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chinese => '中文';
 
   @override
+  String get version => '版本';
+
+  @override
+  String get buildNumber => '构建号';
+
+  @override
   String createdOn(String date) {
     return '$date 创建';
   }
@@ -162,6 +168,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chinese => '中文';
+
+  @override
+  String get version => '版本';
+
+  @override
+  String get buildNumber => '建置編號';
 
   @override
   String createdOn(String date) {
